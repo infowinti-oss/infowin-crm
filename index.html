@@ -934,6 +934,32 @@ form.form-grid button { grid-column: 1 / -1; }
   .funil-shape-col { width: 110px; }
 }
 
+
+/* ---- Configurações ---- */
+.cfg-card { margin-bottom: 18px; }
+.cfg-perfil { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; margin-top: 12px; }
+.cfg-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cfg-avatar { width: 104px; height: 104px; border-radius: 50%; background: var(--accent-wash) center/cover no-repeat; color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; border: 1px solid var(--border); }
+.cfg-foto-btn { cursor: pointer; font-size: .8rem; padding: 7px 14px; }
+.cfg-link { background: none; border: 0; color: var(--muted); font-size: .76rem; text-decoration: underline; cursor: pointer; }
+.cfg-campos { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 240px; max-width: 440px; }
+.cfg-estreito { max-width: 360px; margin-top: 12px; }
+.cfg-campos label, .cfg-grade label { display: flex; flex-direction: column; gap: 5px; font-size: .78rem; font-weight: 600; color: var(--text-secondary); }
+.cfg-campos input, .cfg-grade input, .cfg-grade select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--field-bg); color: var(--text-primary); font: inherit; font-weight: 400; }
+.cfg-campos input:disabled { opacity: .65; }
+.cfg-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+.cfg-linha .btn, .cfg-grade ~ .cfg-linha .btn { width: auto; padding-left: 22px; padding-right: 22px; }
+.cfg-linha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cfg-msg { font-size: .82rem; color: var(--muted); } .cfg-msg.ok { color: var(--good); } .cfg-msg.erro { color: var(--critical); }
+.cfg-lista { display: flex; flex-direction: column; margin-top: 8px; }
+.cfg-user { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); flex-wrap: wrap; }
+.cfg-user:last-child { border-bottom: 0; }
+.cfg-user .mini { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-wash) center/cover no-repeat; color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; flex-shrink: 0; }
+.cfg-user .quem { flex: 1; min-width: 160px; } .cfg-user .quem b { display: block; font-size: .92rem; } .cfg-user .quem span { font-size: .78rem; color: var(--muted); }
+.cfg-user select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--field-bg); color: var(--text-primary); font: inherit; font-size: .8rem; }
+.cfg-user button { font-size: .76rem; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; }
+.topo-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-wash) center/cover no-repeat; color: var(--accent); display: none; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; margin-right: 10px; flex-shrink: 0; }
+
 /* ---- sidebar de navegação ---- */
 .app-shell { display: flex; align-items: stretch; min-height: 100vh; }
 .sidebar {
@@ -942,7 +968,7 @@ form.form-grid button { grid-column: 1 / -1; }
 }
 .sidebar .logo-sidebar { margin: 0 0 14px; text-align: center; }
 .sidebar .logo-sidebar .logo { width: 28px; height: 24px; margin: 0 auto; }
-.sidebar nav { display: flex; flex-direction: column; gap: 2px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .sidebar nav button {
   background: none; border: none; border-left: 3px solid transparent; color: rgba(255,255,255,0.82);
   display: flex; align-items: center; justify-content: center; padding: 12px 0; cursor: pointer;
@@ -2552,19 +2578,19 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#9DF970; } html[data-tema="
       <nav>
         <button data-tab="dashboard" class="active" title="Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="19" y1="20" x2="19" y2="14"/></svg></button>
         <button data-tab="crm" title="CRM"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="12" x2="21" y2="12"/></svg></button>
-        <button data-tab="calendario" title="Calendário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
-        <button data-tab="formulario" title="Formulário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></button>
         <button data-tab="analise" title="Análise"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></button>
         <button data-tab="arquivos" title="Arquivos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></button>
         <button data-tab="whatsapp" title="WhatsApp" style="position:relative;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 11.9a8.6 8.6 0 0 1-12.8 7.5l-4.4 1.2 1.2-4.3A8.6 8.6 0 1 1 20.6 11.9Z"/><g transform="translate(7.1 6.8) scale(.425)" stroke-width="4.24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg><span id="whats-badge" style="display:none; position:absolute; top:6px; right:10px; width:8px; height:8px; border-radius:50%; background:var(--critical);"></span></button>
         <button data-tab="ia" title="IA SDR" id="nav-ia" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></button>
         <button data-tab="email" title="E-mails" id="nav-email" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+        <button data-tab="configuracoes" title="Configurações" style="margin-top:auto;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
       </nav>
     </aside>
     <div class="main-content">
     <div class="wrap">
     <header class="topbar">
       <div class="marca">
+        <div class="topo-avatar" id="topo-avatar"></div>
         <div>
           <h1>CRM Infowin</h1>
           <div class="muted" id="user-email"></div>
@@ -2730,15 +2756,42 @@ html[data-tema="dark"] #tab-email .em-tag.ok { color:#9DF970; } html[data-tema="
       </section>
     </div>
 
-    <div class="tab-panel" id="tab-calendario">
-      <section class="card">
-        <h2>Calendário de <span id="mes-label-3"></span></h2>
-        <p class="muted">Dia da reunião (marcado pela SDR) e dia da venda (marcado pelo vendedor) — atualiza sozinho.</p>
-        <div class="cal-cabecalho">
-          <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+    <div class="tab-panel" id="tab-configuracoes">
+      <section class="card cfg-card">
+        <h2>Meu perfil</h2>
+        <div class="cfg-perfil">
+          <div class="cfg-avatar-wrap">
+            <div class="cfg-avatar" id="cfg-avatar"></div>
+            <label class="btn btn-secondary cfg-foto-btn">Trocar foto<input type="file" id="cfg-foto" accept="image/*" hidden onchange="cfgTrocarFoto(this)"></label>
+            <button type="button" class="cfg-link" id="cfg-foto-rm" onclick="cfgRemoverFoto()">remover foto</button>
+          </div>
+          <div class="cfg-campos">
+            <label>Nome<input id="cfg-nome" type="text" autocomplete="name"></label>
+            <label>E-mail<input id="cfg-email" type="email" disabled></label>
+            <div class="cfg-linha"><button class="btn" type="button" onclick="cfgSalvarNome()">Salvar nome</button><span class="cfg-msg" id="cfg-msg-perfil"></span></div>
+          </div>
         </div>
-        <div class="cal-grid" id="calendario-grid"></div>
-        <div class="cal-legenda" id="cal-legenda"></div>
+      </section>
+      <section class="card cfg-card">
+        <h2>Alterar minha senha</h2>
+        <div class="cfg-campos cfg-estreito">
+          <label>Nova senha<input id="cfg-senha1" type="password" autocomplete="new-password" placeholder="mínimo 6 caracteres"></label>
+          <label>Repita a nova senha<input id="cfg-senha2" type="password" autocomplete="new-password"></label>
+          <div class="cfg-linha"><button class="btn" type="button" onclick="cfgTrocarSenha()">Alterar senha</button><span class="cfg-msg" id="cfg-msg-senha"></span></div>
+        </div>
+      </section>
+      <section class="card cfg-card" id="cfg-admin" style="display:none;">
+        <h2>Usuários</h2>
+        <p class="muted">Quem pode entrar no CRM. Administrador vê e altera tudo; SDR e vendedor trabalham nos leads e reuniões.</p>
+        <div id="cfg-usuarios" class="cfg-lista"></div>
+        <h3 style="margin-top:22px;">Novo usuário</h3>
+        <div class="cfg-grade">
+          <label>Nome<input id="cfg-novo-nome" type="text" autocomplete="off"></label>
+          <label>E-mail<input id="cfg-novo-email" type="email" autocomplete="off"></label>
+          <label>Senha provisória<input id="cfg-novo-senha" type="text" autocomplete="off" placeholder="mínimo 6 caracteres"></label>
+          <label>Papel<select id="cfg-novo-papel"><option value="vendedor">Vendedor</option><option value="sdr">SDR</option><option value="admin">Administrador</option></select></label>
+        </div>
+        <div class="cfg-linha"><button class="btn" type="button" onclick="cfgCriarUsuario()">Criar usuário</button><span class="cfg-msg" id="cfg-msg-novo"></span></div>
       </section>
     </div>
 
@@ -3814,6 +3867,7 @@ async function carregarDadosBase(userId) {
   const { data: p } = await sb.from('com_perfis').select('*').order('nome');
   perfis = p || [];
   currentPerfil = perfis.find(x => x.id === userId) || null;
+  aplicarAvatarTopo();
   const navRel = document.getElementById('nav-relatorio');
   if (navRel) navRel.style.display = (currentPerfil && currentPerfil.papel === 'admin') ? '' : 'none';
   const navEmail = document.getElementById('nav-email');
@@ -3841,7 +3895,6 @@ async function carregarDadosBase(userId) {
 async function carregarTudo() {
   document.getElementById('mes-label').textContent = fmtMesLabel(mesAtual);
   document.getElementById('mes-label-2').textContent = fmtMesLabel(mesAtual).toLowerCase();
-  document.getElementById('mes-label-3').textContent = fmtMesLabel(mesAtual).toLowerCase();
   const { data } = await sb.from('com_negocios').select('*').order('data_agendada', { ascending: true });
   negocios = data || [];
   renderTudo();
@@ -3855,7 +3908,6 @@ function renderTudo() {
   renderFunil();
   renderAndamento();
   renderFechados();
-  renderCalendario();
   renderDicas();
   renderHistorico();
   renderFormularioDashboard();
@@ -3865,7 +3917,6 @@ function mudaMes(delta) {
   mesAtual = new Date(mesAtual.getFullYear(), mesAtual.getMonth() + delta, 1);
   document.getElementById('mes-label').textContent = fmtMesLabel(mesAtual);
   document.getElementById('mes-label-2').textContent = fmtMesLabel(mesAtual).toLowerCase();
-  document.getElementById('mes-label-3').textContent = fmtMesLabel(mesAtual).toLowerCase();
   renderTudo();
 }
 
@@ -8435,38 +8486,129 @@ function renderLegendaCalendario() {
   el.innerHTML = [['agendada', 'reunião agendada'], ['realizada', 'reunião realizada'], ['no_show', 'no-show'], ['remarcada', 'remarcada'], ['venda', 'venda fechada']]
     .map(([k, t]) => `<span>${iconeMini(k)}${t}</span>`).join('');
 }
-function renderCalendario() {
-  renderLegendaCalendario();
-  const ano = mesAtual.getFullYear(), mes = mesAtual.getMonth();
-  const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
-  const totalDias = new Date(ano, mes + 1, 0).getDate();
-  const hoje = hojeStr();
 
-  let html = '';
-  for (let i = 0; i < primeiroDiaSemana; i++) html += `<div class="cal-dia vazio"></div>`;
-
-  for (let dia = 1; dia <= totalDias; dia++) {
-    const dataStr = `${ano}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-    const reunioesDia = negocios.filter(n => n.data_agendada === dataStr);
-    const vendasDia = negocios.filter(n => n.status === 'venda' && n.data_venda === dataStr);
-
-    let pills = '';
-    if (reunioesDia.length) {
-      const titulo = reunioesDia.map(n => `${n.cliente_nome}${n.hora_agendada ? ' ' + n.hora_agendada.slice(0,5) : ''} (${STATUS_META[n.status]?.label || n.status})`).join('\n');
-      pills += `<div class="cal-pill reuniao" title="${titulo.replace(/"/g,'&quot;')}">${iconeMini(iconeDominante(reunioesDia))} ${reunioesDia.length}</div>`;
-    }
-    if (vendasDia.length) {
-      const totalVenda = vendasDia.reduce((s,n) => s + valorDaVenda(n), 0);
-      const titulo = vendasDia.map(n => `${n.cliente_nome}: ${fmtBRL(valorDaVenda(n))}`).join('\n');
-      pills += `<div class="cal-pill venda" title="${titulo.replace(/"/g,'&quot;')}">${iconeMini('venda')} ${fmtBRL(totalVenda)}</div>`;
-    }
-
-    html += `<div class="cal-dia ${dataStr === hoje ? 'hoje' : ''}">
-      <div class="cal-dia-num">${dia}</div>
-      ${pills}
-    </div>`;
-  }
-  document.getElementById('calendario-grid').innerHTML = html;
+// ---------- CONFIGURAÇÕES (perfil, foto, senha e usuários) ----------
+const CFG_PAPEL = { admin: 'Administrador', sdr: 'SDR', vendedor: 'Vendedor' };
+const esc_ = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function cfgIniciais(n) { return (n || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase(); }
+function cfgPintarAvatar(el, url, nome) {
+  el.style.backgroundImage = url ? `url("${url}")` : '';
+  el.textContent = url ? '' : cfgIniciais(nome);
+}
+function cfgMsg(id, texto, tipo) { const el = document.getElementById(id); if (!el) return; el.textContent = texto || ''; el.className = 'cfg-msg ' + (tipo || ''); }
+function aplicarAvatarTopo() {
+  const el = document.getElementById('topo-avatar'); if (!el || !currentPerfil) return;
+  el.style.display = 'flex'; cfgPintarAvatar(el, currentPerfil.foto_url, currentPerfil.nome);
+}
+async function cfgAbrir() {
+  if (!currentPerfil) return;
+  document.getElementById('cfg-nome').value = currentPerfil.nome || '';
+  document.getElementById('cfg-email').value = currentPerfil.email || document.getElementById('user-email').textContent || '';
+  cfgPintarAvatar(document.getElementById('cfg-avatar'), currentPerfil.foto_url, currentPerfil.nome);
+  document.getElementById('cfg-foto-rm').style.display = currentPerfil.foto_url ? '' : 'none';
+  const adm = currentPerfil.papel === 'admin';
+  document.getElementById('cfg-admin').style.display = adm ? '' : 'none';
+  if (adm) await cfgListarUsuarios();
+}
+async function cfgSalvarNome() {
+  const nome = document.getElementById('cfg-nome').value.trim();
+  if (!nome) return cfgMsg('cfg-msg-perfil', 'Informe o nome.', 'erro');
+  const { error } = await sb.from('com_perfis').update({ nome }).eq('id', currentPerfil.id);
+  if (error) return cfgMsg('cfg-msg-perfil', 'Erro: ' + error.message, 'erro');
+  currentPerfil.nome = nome; aplicarAvatarTopo(); cfgPintarAvatar(document.getElementById('cfg-avatar'), currentPerfil.foto_url, nome);
+  cfgMsg('cfg-msg-perfil', 'Nome salvo.', 'ok');
+}
+// reduz a foto pra 320px (quadrada, recortada no centro) antes de subir
+function cfgReduzirImagem(arquivo) {
+  return new Promise((ok, falha) => {
+    const img = new Image(), url = URL.createObjectURL(arquivo);
+    img.onload = () => {
+      const lado = Math.min(img.width, img.height), T = 320, c = document.createElement('canvas');
+      c.width = c.height = T;
+      c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, T, T);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : falha(new Error('não consegui ler a imagem')), 'image/jpeg', 0.88);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('arquivo não é uma imagem')); };
+    img.src = url;
+  });
+}
+async function cfgTrocarFoto(input) {
+  const f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  try {
+    cfgMsg('cfg-msg-perfil', 'Enviando foto…');
+    const blob = await cfgReduzirImagem(f);
+    const path = `${currentPerfil.id}/avatar-${Date.now()}.jpg`;
+    const up = await sb.storage.from('infowin-avatares').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+    if (up.error) throw up.error;
+    const url = sb.storage.from('infowin-avatares').getPublicUrl(path).data.publicUrl;
+    const { error } = await sb.from('com_perfis').update({ foto_url: url }).eq('id', currentPerfil.id);
+    if (error) throw error;
+    currentPerfil.foto_url = url; aplicarAvatarTopo(); cfgAbrir(); cfgMsg('cfg-msg-perfil', 'Foto atualizada.', 'ok');
+  } catch (e) { cfgMsg('cfg-msg-perfil', 'Erro: ' + e.message, 'erro'); }
+}
+async function cfgRemoverFoto() {
+  const { error } = await sb.from('com_perfis').update({ foto_url: null }).eq('id', currentPerfil.id);
+  if (error) return cfgMsg('cfg-msg-perfil', 'Erro: ' + error.message, 'erro');
+  currentPerfil.foto_url = null; aplicarAvatarTopo(); cfgAbrir(); cfgMsg('cfg-msg-perfil', 'Foto removida.', 'ok');
+}
+async function cfgTrocarSenha() {
+  const a = document.getElementById('cfg-senha1').value, b = document.getElementById('cfg-senha2').value;
+  if (a.length < 6) return cfgMsg('cfg-msg-senha', 'A senha precisa ter pelo menos 6 caracteres.', 'erro');
+  if (a !== b) return cfgMsg('cfg-msg-senha', 'As duas senhas não são iguais.', 'erro');
+  const { error } = await sb.auth.updateUser({ password: a });
+  if (error) return cfgMsg('cfg-msg-senha', 'Erro: ' + error.message, 'erro');
+  document.getElementById('cfg-senha1').value = document.getElementById('cfg-senha2').value = '';
+  cfgMsg('cfg-msg-senha', 'Senha alterada.', 'ok');
+}
+async function cfgChamarUsuarios(corpo) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(N8N_PROXY_URL + '/gerenciar-usuarios', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPA_KEY },
+    body: JSON.stringify(corpo),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || ('erro ' + r.status));
+  return j;
+}
+async function cfgListarUsuarios() {
+  const { data } = await sb.from('com_perfis').select('*').order('nome');
+  perfis = data || perfis;
+  const el = document.getElementById('cfg-usuarios');
+  el.innerHTML = (data || []).map(p => `
+    <div class="cfg-user">
+      <div class="mini" style="${p.foto_url ? `background-image:url('${p.foto_url}')` : ''}">${p.foto_url ? '' : cfgIniciais(p.nome)}</div>
+      <div class="quem"><b>${esc_(p.nome)}${p.id === currentPerfil.id ? ' (você)' : ''}</b><span>${esc_(p.email || '')}</span></div>
+      <select onchange="cfgMudarPapel('${p.id}', this.value)" ${p.id === currentPerfil.id ? 'disabled' : ''}>
+        ${Object.entries(CFG_PAPEL).map(([k, v]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${v}</option>`).join('')}
+      </select>
+      <button type="button" onclick="cfgRedefinirSenha('${p.id}', '${esc_(p.nome).replace(/'/g, '')}')">Redefinir senha</button>
+    </div>`).join('') || '<div class="empty">Nenhum usuário.</div>';
+}
+async function cfgCriarUsuario() {
+  const v = id => document.getElementById(id).value.trim();
+  const corpo = { acao: 'criar', nome: v('cfg-novo-nome'), email: v('cfg-novo-email'), senha: document.getElementById('cfg-novo-senha').value, papel: v('cfg-novo-papel') };
+  if (!corpo.nome || !corpo.email || !corpo.senha) return cfgMsg('cfg-msg-novo', 'Preencha nome, e-mail e senha.', 'erro');
+  cfgMsg('cfg-msg-novo', 'Criando…');
+  try {
+    await cfgChamarUsuarios(corpo);
+    ['cfg-novo-nome', 'cfg-novo-email', 'cfg-novo-senha'].forEach(i => document.getElementById(i).value = '');
+    cfgMsg('cfg-msg-novo', 'Usuário criado. Ele já pode entrar com o e-mail e a senha provisória.', 'ok');
+    await cfgListarUsuarios();
+  } catch (e) { cfgMsg('cfg-msg-novo', 'Erro: ' + e.message, 'erro'); }
+}
+async function cfgMudarPapel(id, papel) {
+  try { await cfgChamarUsuarios({ acao: 'papel', id, papel }); cfgMsg('cfg-msg-novo', 'Papel atualizado.', 'ok'); }
+  catch (e) { cfgMsg('cfg-msg-novo', 'Erro: ' + e.message, 'erro'); }
+  await cfgListarUsuarios();
+}
+async function cfgRedefinirSenha(id, nome) {
+  const nova = prompt('Nova senha para ' + nome + ' (mínimo 6 caracteres):');
+  if (!nova) return;
+  try { await cfgChamarUsuarios({ acao: 'senha', id, senha: nova }); cfgMsg('cfg-msg-novo', 'Senha de ' + nome + ' redefinida.', 'ok'); }
+  catch (e) { cfgMsg('cfg-msg-novo', 'Erro: ' + e.message, 'erro'); }
 }
 
 // ---------- DICAS (regras) ----------
@@ -11212,6 +11354,7 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     ajustarIndicadores(btn.dataset.tab);
     if (btn.dataset.tab === 'whatsapp') document.getElementById('whats-badge').style.display = 'none';
     if (btn.dataset.tab === 'arquivos') carregarArquivos();
+    if (btn.dataset.tab === 'configuracoes') cfgAbrir();
     if (btn.dataset.tab === 'analise') anSub(anSubAtual || anSubPadrao());
     if (btn.dataset.tab === 'ia') carregarIa();
     if (btn.dataset.tab === 'email') carregarEmail();
@@ -11223,7 +11366,7 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
 // valor, nome e responsável andam juntos nos dois sentidos (triggers em com_negocios/com_cards).
 // Quem editou de um lado só vê o resultado do outro se a tela for recarregada ao chegar nela.
 // A trava de 2,5s evita carga dupla quando o próprio painel troca de aba por código.
-const ABAS_DO_PAINEL_CENTRAL = ['dashboard', 'calendario', 'analise'];
+const ABAS_DO_PAINEL_CENTRAL = ['dashboard', 'analise'];
 let ultimaCargaEspelhada = 0;
 function recarregarLadoEspelhado(aba) {
   if (Date.now() - ultimaCargaEspelhada < 2500) return;

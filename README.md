@@ -4,10 +4,10 @@ CRM comercial da Infowin Tecnologia: painel, funis/kanban, calendário, formulá
 Página única (`index.html`) + `config.js`; sem build.
 
 ## O que tem
-Dashboard · CRM (funis, cards, atividades, score) · Calendário · Formulário (Tally) · Análise · Arquivos · WhatsApp · IA SDR · E-mails.
+Dashboard · CRM (funis, cards, atividades, score) · Análise · Arquivos · WhatsApp · IA SDR · E-mails · **Configurações** (perfil, foto, senha e usuários).
 
 ## O que foi retirado (versão da Demanda Infinita)
-Contrato · Plano de 30 dias · Playbook de mensagens e agente "tirar dúvidas" · Instagram · YouTube · Eventos.
+Calendário · Geração de demanda (a importação de leads do Tally continua rodando por trás) · Contrato · Plano de 30 dias · Playbook de mensagens e agente "tirar dúvidas" · Instagram · YouTube · Eventos.
 
 ## Estado atual
 - **Banco no ar:** projeto Supabase `infowin-crm` (organização "Infowin - cliente", região São Paulo). A estrutura completa (44 tabelas/views, regras de acesso RLS, 35 funções, gatilhos e o bucket de arquivos) está em `backend/schema.sql`, sem nenhum dado de outra empresa.
@@ -16,7 +16,7 @@ Contrato · Plano de 30 dias · Playbook de mensagens e agente "tirar dúvidas" 
 - A chave em `config.js` é a pública (anon), segura por desenho.
 
 ## O que ainda falta
-1. **Edge Functions** (WhatsApp `evolution-proxy`, Tally `tally-proxy`, IA `ia-conversa`/`ia-sdr`, e-mail): sem elas, Formulário, WhatsApp, IA SDR e E-mails abrem mas não conectam.
+1. **Edge Functions** (já publicada: `gerenciar-usuarios`, em `backend/functions/`). Faltam: WhatsApp `evolution-proxy`, Tally `tally-proxy`, IA `ia-conversa`/`ia-sdr`, e-mail): sem elas, Formulário, WhatsApp, IA SDR e E-mails abrem mas não conectam.
 2. **Segredos** dessas funções (WhatsApp, Tally, e-mail, modelo de IA): configurados só no Supabase, nunca no front.
 3. **Transferir o projeto** para a conta do Luciney (hoje está na conta da Demanda Infinita).
 

@@ -2031,3 +2031,30 @@ insert into storage.buckets (id,name,public) values ('infowin-arquivos','infowin
 create policy infowin_arquivos_insert on storage.objects for insert to authenticated with check (bucket_id = 'infowin-arquivos' and public.com_sou_do_time());
 create policy infowin_arquivos_delete on storage.objects for delete to authenticated using (bucket_id = 'infowin-arquivos' and public.com_sou_do_time());
 create policy infowin_arquivos_select on storage.objects for select to authenticated using (bucket_id = 'infowin-arquivos' and public.com_sou_do_time());
+
+-- ===== Configurações: foto, e-mail do perfil e regras de acesso mais rígidas =====
+alter table public.com_perfis add column if not exists email text;
+alter table public.com_perfis add column if not exists foto_url text;
+update public.com_perfis p set email = u.email from auth.users u where u.id = p.id and p.email is null;
+
+drop policy if exists authenticated_all on public.com_perfis;
+create policy perfis_select on public.com_perfis for select to authenticated using (true);
+create policy perfis_admin_all on public.com_perfis for all to authenticated using (public.com_eh_admin()) with check (public.com_eh_admin());
+create policy perfis_self_update on public.com_perfis for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+
+create or replace function public.com_perfis_trava_papel() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and new.papel is distinct from old.papel and not public.com_eh_admin() then
+    raise exception 'só administrador altera o papel';
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_com_perfis_trava_papel on public.com_perfis;
+create trigger trg_com_perfis_trava_papel before update on public.com_perfis for each row execute function public.com_perfis_trava_papel();
+
+-- fotos de perfil (cada um grava na própria pasta; admin grava em qualquer uma)
+insert into storage.buckets (id,name,public) values ('infowin-avatares','infowin-avatares',true) on conflict (id) do nothing;
+create policy avatares_insert on storage.objects for insert to authenticated with check (bucket_id = 'infowin-avatares' and ((storage.foldername(name))[1] = auth.uid()::text or public.com_eh_admin()));
+create policy avatares_update on storage.objects for update to authenticated using (bucket_id = 'infowin-avatares' and ((storage.foldername(name))[1] = auth.uid()::text or public.com_eh_admin()));
+create policy avatares_delete on storage.objects for delete to authenticated using (bucket_id = 'infowin-avatares' and ((storage.foldername(name))[1] = auth.uid()::text or public.com_eh_admin()));
+create policy avatares_select on storage.objects for select to authenticated using (bucket_id = 'infowin-avatares');
